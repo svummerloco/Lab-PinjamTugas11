@@ -1,0 +1,80 @@
+:root {
+  color: #122a21;
+  background: #f4f7f5;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  --paper:#fff;
+  --brand:#086749;
+  --dark:#0a3b32;
+  --muted:#4d6158;
+  --edge:#dce6df;
+  --control:#788f82;
+  --mint:#e2f3ea;
+}
+* { box-sizing:border-box }
+body { margin:0 }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(2rem,4vw,2.65rem); line-height:1.1 }
+h2 { font-size:1.35rem }
+button,input,select { font:inherit }
+button { cursor:pointer }
+button,.button {
+  min-height:44px; border:1px solid var(--control); border-radius:8px;
+  padding:9px 15px; background:var(--paper); color:var(--brand); font-weight:650
+}
+button.primary { background:var(--brand); border-color:var(--brand); color:white }
+button[disabled] { cursor:wait; opacity:.68 }
+:focus-visible { outline:3px solid #148355; outline-offset:3px }
+input,select { width:100%; min-height:46px; border:1px solid var(--control); border-radius:7px; padding:8px 11px; color:inherit; background:var(--paper) }
+label { display:grid; gap:5px; font-weight:600 }
+a { color:var(--brand); font-weight:650 }
+.brand { font-size:1.45rem; font-weight:750 }
+.brand span { display:inline-grid; place-items:center; width:38px; height:38px; margin-right:10px; border-radius:8px; background:var(--brand); color:white; font-size:.78rem }
+.muted { color:var(--muted) }
+.auth { min-height:100vh; display:grid; grid-template-columns:minmax(320px,42%) 1fr; gap:32px; padding:24px }
+.intro { border-radius:16px; background:var(--dark); color:white; padding:clamp(24px,4vw,52px); display:flex; flex-direction:column; justify-content:center; gap:25px }
+.intro .brand { margin-bottom:38px }
+.intro p { color:#cfebdf }
+.intro ul { list-style:none; padding:16px 20px; margin:15px 0 0; border:1px solid #397162; border-radius:12px; background:#124b40 }
+.intro li { padding:10px 0 }
+.intro li+li { border-top:1px solid #397162 }
+.auth-form { display:grid; align-content:center; width:min(100%,440px); gap:19px; margin:24px auto }
+.auth-form form { display:grid; gap:15px }
+.password { display:grid; gap:5px }
+.password>div { display:grid; grid-template-columns:1fr auto; gap:7px }
+.message { color:#8d321f; overflow-wrap:anywhere }
+.message:empty { display:none }
+.notice { color:var(--brand) }
+.shell { min-height:100vh; display:grid; grid-template-columns:220px minmax(0,1fr) }
+aside { background:white; border-right:1px solid var(--edge); padding:24px 16px }
+nav { margin-top:36px; display:grid; gap:6px }
+nav button { text-align:left; border:0; color:var(--muted) }
+nav [aria-current="page"] { background:var(--mint); color:var(--brand) }
+.top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:14px 24px; background:white; border-bottom:1px solid var(--edge) }
+.top>div { display:flex; align-items:center; gap:12px }
+.content { max-width:1340px; margin:auto; padding:28px clamp(15px,3vw,36px); display:grid; gap:22px }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 }
+.metrics div,.paper { background:white; border:1px solid var(--edge); border-radius:11px }
+.metrics div { padding:14px 16px }
+.metrics dt { color:var(--muted) }
+.metrics dd { margin:0; font-size:2rem; font-weight:750 }
+.controls { display:flex; flex-wrap:wrap; gap:10px; padding:17px 19px; align-items:end }
+.controls label:first-child { width:min(100%,340px) }
+.table-wrap { overflow:auto }
+table { width:100%; border-collapse:collapse; text-align:left }
+th,td { padding:11px 16px; border-bottom:1px solid var(--edge); white-space:nowrap }
+th { background:#eef3ef }
+tr:last-child td { border-bottom:0 }
+.available { color:#155c3f; font-weight:650 }
+.borrowed { color:#7d4b10; font-weight:650 }
+.empty,.splash { padding:24px }
+@media(max-width:760px) {
+  .auth,.shell { grid-template-columns:1fr }
+  .auth { padding:16px; gap:4px }
+  .intro { min-height:auto; gap:12px }
+  .intro .brand { margin:0 }
+  .intro ul { display:none }
+  aside { padding:12px 16px }
+  nav { margin-top:12px; display:flex; flex-wrap:wrap }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .top { padding:8px 16px }
+}
